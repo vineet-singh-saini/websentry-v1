@@ -1,0 +1,55 @@
+# WebSentry V1 DEMO ONLY: the tokens below are fictional tokens used by lab/demo_app.py.
+# Never commit real session tokens or passwords. For real work use cookie_env.
+authorization_acknowledged: true
+
+scope:
+  allowed_hosts:
+    - 127.0.0.1
+  allowed_paths:
+    - /
+  max_requests: 45
+  delay_seconds: 0.05
+
+discovery:
+  enabled: true
+  start_paths:
+    - /
+  max_depth: 2
+  max_pages: 12
+
+identities:
+  alice:
+    cookies:
+      lab_session: alice-demo-token
+  bob:
+    cookies:
+      lab_session: bob-demo-token
+  admin:
+    cookies:
+      lab_session: admin-demo-token
+
+cors:
+  enabled: true
+  test_origin: https://websentry-test.invalid
+  cases:
+    - path: /api/profile
+      identity: alice
+
+authentication:
+  - path: /api/profile
+    identity: alice
+    protected_field: email
+
+authorization:
+  - name: "Horizontal authorization: another user can read Alice's invoice"
+    path: /api/invoices/1042
+    allowed_identity: alice
+    denied_identity: bob
+    protected_field: owner
+    expected_value: alice
+  - name: "Vertical authorization: normal user can read admin-only settings"
+    path: /api/admin/settings
+    allowed_identity: admin
+    denied_identity: alice
+    protected_field: access_level
+    expected_value: admin

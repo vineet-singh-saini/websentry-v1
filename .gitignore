@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!*.example
+reports/*
+!reports/.gitkeep
+*.log
+profiles/*
+!profiles/demo.example.yml
+*.pcap
+*.pcapng
+.coverage
+htmlcov/

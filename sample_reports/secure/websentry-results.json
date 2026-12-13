@@ -1,0 +1,72 @@
+{
+  "tool": "WebSentry V1",
+  "target": "http://127.0.0.1:52613",
+  "created_at": "2026-12-13 09:57 UTC",
+  "scope": {
+    "allowed_hosts": [
+      "127.0.0.1"
+    ],
+    "allowed_paths": [
+      "/"
+    ],
+    "max_requests": 45,
+    "delay_seconds": 0.05
+  },
+  "methodology": "Low-rate authorized GET/HEAD/OPTIONS checks, same-origin crawling, and configured read-only identity comparisons.",
+  "findings": [],
+  "inventory": {
+    "endpoints": [
+      {
+        "url": "http://127.0.0.1:52613/",
+        "status": 200,
+        "depth": 0,
+        "parameters": []
+      },
+      {
+        "url": "http://127.0.0.1:52613/help?[query hidden]",
+        "status": 200,
+        "depth": 1,
+        "parameters": [
+          "topic"
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:52613/api/profile",
+        "status": 401,
+        "depth": 1,
+        "parameters": []
+      },
+      {
+        "url": "http://127.0.0.1:52613/api/invoices/1042",
+        "status": 401,
+        "depth": 1,
+        "parameters": []
+      }
+    ],
+    "forms": [
+      {
+        "action": "http://127.0.0.1:52613/search",
+        "method": "GET",
+        "fields": [
+          "q"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "errors": [],
+  "statistics": {
+    "requests_sent": 12,
+    "checks_executed": 10,
+    "endpoints_found": 4,
+    "findings": 0,
+    "errors_or_inconclusive": 0
+  },
+  "limitations": [
+    "This automated check is not a complete penetration test.",
+    "Missing headers do not automatically mean an exploitable vulnerability.",
+    "Authorization findings rely on explicitly configured ownership/role expectations.",
+    "CORS findings are potential until browser and data-exposure conditions are verified.",
+    "Only read-only HTTP methods are used. No brute force, exploits or form submissions."
+  ]
+}

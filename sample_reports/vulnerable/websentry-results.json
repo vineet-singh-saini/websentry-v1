@@ -1,0 +1,169 @@
+{
+  "tool": "WebSentry V1",
+  "target": "http://127.0.0.1:52598",
+  "created_at": "2026-12-13 09:56 UTC",
+  "scope": {
+    "allowed_hosts": [
+      "127.0.0.1"
+    ],
+    "allowed_paths": [
+      "/"
+    ],
+    "max_requests": 45,
+    "delay_seconds": 0.05
+  },
+  "methodology": "Low-rate authorized GET/HEAD/OPTIONS checks, same-origin crawling, and configured read-only identity comparisons.",
+  "findings": [
+    {
+      "id": "WS-001",
+      "category": "Headers",
+      "title": "X-Content-Type-Options missing or invalid",
+      "severity": "LOW",
+      "status": "potential",
+      "endpoint": "http://127.0.0.1:52598/",
+      "observed": "Observed: header not set",
+      "expected": "Expected: nosniff",
+      "remediation": "Send X-Content-Type-Options: nosniff on applicable responses.",
+      "evidence": "Header value: not set"
+    },
+    {
+      "id": "WS-002",
+      "category": "Headers",
+      "title": "No enforced Content Security Policy on HTML",
+      "severity": "INFO",
+      "status": "informational",
+      "endpoint": "http://127.0.0.1:52598/",
+      "observed": "HTML response has no enforced CSP header.",
+      "expected": "Consider a CSP tailored to the application's resource needs.",
+      "remediation": "Develop and deploy a carefully tested Content-Security-Policy; CSP is defense in depth.",
+      "evidence": "Content-Type indicates HTML; CSP header not set"
+    },
+    {
+      "id": "WS-003",
+      "category": "Headers",
+      "title": "Referrer-Policy not explicitly configured",
+      "severity": "INFO",
+      "status": "informational",
+      "endpoint": "http://127.0.0.1:52598/",
+      "observed": "No Referrer-Policy header found.",
+      "expected": "Use a deliberate referrer policy suited to the application.",
+      "remediation": "Consider Referrer-Policy: strict-origin-when-cross-origin or stricter as needed.",
+      "evidence": "Referrer-Policy: not set"
+    },
+    {
+      "id": "WS-004",
+      "category": "Cookies",
+      "title": "Session-like cookie lacks HttpOnly",
+      "severity": "LOW",
+      "status": "potential",
+      "endpoint": "http://127.0.0.1:52598/",
+      "observed": "A cookie with a session-like name does not have the HttpOnly attribute.",
+      "expected": "Session cookies generally should be inaccessible to JavaScript.",
+      "remediation": "Use the HttpOnly attribute for actual authentication/session cookies.",
+      "evidence": "Set-Cookie has no HttpOnly attribute (cookie value hidden)"
+    },
+    {
+      "id": "WS-005",
+      "category": "Cookies",
+      "title": "Session-like cookie lacks explicit SameSite",
+      "severity": "INFO",
+      "status": "informational",
+      "endpoint": "http://127.0.0.1:52598/",
+      "observed": "A cookie with a session-like name has no SameSite attribute.",
+      "expected": "Choose an explicit SameSite setting based on application needs.",
+      "remediation": "Consider SameSite=Lax or Strict when compatible with the authentication flow.",
+      "evidence": "Set-Cookie has no SameSite attribute (cookie value hidden)"
+    },
+    {
+      "id": "WS-006",
+      "category": "CORS",
+      "title": "Untrusted origin allowed with credentials",
+      "severity": "MEDIUM",
+      "status": "potential",
+      "endpoint": "http://127.0.0.1:52598/api/profile",
+      "observed": "Server reflected the supplied test origin and enabled credentials on a successful response.",
+      "expected": "Untrusted origins should not receive credentialed cross-origin access to private content.",
+      "remediation": "Use an explicit allowlist of trusted origins, and enable credentials only where necessary.",
+      "evidence": "Access-Control-Allow-Origin: https://websentry-test.invalid; Access-Control-Allow-Credentials: true"
+    },
+    {
+      "id": "WS-007",
+      "category": "Authorization",
+      "title": "Horizontal authorization: another user can read Alice's invoice",
+      "severity": "HIGH",
+      "status": "confirmed",
+      "endpoint": "http://127.0.0.1:52598/api/invoices/1042",
+      "observed": "The prohibited test account received the protected resource identifier/value.",
+      "expected": "Only the configured permitted account should access this resource.",
+      "remediation": "Enforce server-side resource ownership and role checks for every request.",
+      "evidence": "Allowed account status: 200; denied account status: 200; verified protected JSON field: owner (value hidden)"
+    },
+    {
+      "id": "WS-008",
+      "category": "Authorization",
+      "title": "Vertical authorization: normal user can read admin-only settings",
+      "severity": "HIGH",
+      "status": "confirmed",
+      "endpoint": "http://127.0.0.1:52598/api/admin/settings",
+      "observed": "The prohibited test account received the protected resource identifier/value.",
+      "expected": "Only the configured permitted account should access this resource.",
+      "remediation": "Enforce server-side resource ownership and role checks for every request.",
+      "evidence": "Allowed account status: 200; denied account status: 200; verified protected JSON field: access_level (value hidden)"
+    }
+  ],
+  "inventory": {
+    "endpoints": [
+      {
+        "url": "http://127.0.0.1:52598/",
+        "status": 200,
+        "depth": 0,
+        "parameters": []
+      },
+      {
+        "url": "http://127.0.0.1:52598/help?[query hidden]",
+        "status": 200,
+        "depth": 1,
+        "parameters": [
+          "topic"
+        ]
+      },
+      {
+        "url": "http://127.0.0.1:52598/api/profile",
+        "status": 401,
+        "depth": 1,
+        "parameters": []
+      },
+      {
+        "url": "http://127.0.0.1:52598/api/invoices/1042",
+        "status": 401,
+        "depth": 1,
+        "parameters": []
+      }
+    ],
+    "forms": [
+      {
+        "action": "http://127.0.0.1:52598/search",
+        "method": "GET",
+        "fields": [
+          "q"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "errors": [],
+  "statistics": {
+    "requests_sent": 12,
+    "checks_executed": 10,
+    "endpoints_found": 4,
+    "findings": 8,
+    "errors_or_inconclusive": 0
+  },
+  "limitations": [
+    "This automated check is not a complete penetration test.",
+    "Missing headers do not automatically mean an exploitable vulnerability.",
+    "Authorization findings rely on explicitly configured ownership/role expectations.",
+    "CORS findings are potential until browser and data-exposure conditions are verified.",
+    "Only read-only HTTP methods are used. No brute force, exploits or form submissions."
+  ]
+}
