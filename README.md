@@ -1,5 +1,7 @@
 # WebSentry V1
 
+**Detailed viva preparation:** [94-page manual with 400 answered questions and the exact-source companion](docs/viva/README.md). Includes Word, PDF, offline HTML and Markdown editions.
+
 **A readable Python CLI for scoped web security checks, with a localhost training lab.**
 
 WebSentry inspects selected headers/cookies, inventories approved links/forms, observes configured CORS behavior and compares access across explicitly approved test identities. It generates self-contained HTML and JSON reports.

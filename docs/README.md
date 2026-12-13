@@ -1,5 +1,7 @@
 # WebSentry V1 documentation
 
+For minute-detail viva preparation, use the [full 94-page viva manual and exact-source companion](viva/README.md), with 400 answered questions, library/API explanations and code-level traces. The shorter guides below remain useful for quick revision.
+
 Reviewed on 13 December 2026. This is a study pack for the actual checked-in implementation, including review fixes. Begin with the summary, follow a scan through the walkthrough, and practise the questions with the source open.
 
 | Document | Purpose |
